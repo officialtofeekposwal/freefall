@@ -7,10 +7,10 @@ from unittest.mock import patch
 import pytest
 from PIL import Image
 
-from freefall.capture import encode_jpeg
-from freefall.config import Config
-from freefall.privacy import FrameGuard
-from freefall.server.session import HEADER, Session
+from nimbus.capture import encode_jpeg
+from nimbus.config import Config
+from nimbus.privacy import FrameGuard
+from nimbus.server.session import HEADER, Session
 
 
 @pytest.fixture

@@ -7,14 +7,14 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from freefall import cli, providers
-from freefall.act import backend
-from freefall.act.quartz import DryRunBackend
-from freefall.capture import backends, displays
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
-from freefall.telemetry import read_run
-from freefall.types import DisplayGeometry
+from nimbus import cli, providers
+from nimbus.act import backend
+from nimbus.act.quartz import DryRunBackend
+from nimbus.capture import backends, displays
+from nimbus.config import Config
+from nimbus.providers.fake import FakeProvider
+from nimbus.telemetry import read_run
+from nimbus.types import DisplayGeometry
 
 
 @pytest.mark.parametrize("when", ["startup", "between turns", "during turn"])

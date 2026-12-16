@@ -8,13 +8,13 @@ import json
 import httpx
 import pytest
 
-from freefall.brain import RunResult
-from freefall.config import Config
-from freefall.providers import get_provider
-from freefall.providers.base import Message, ProviderError
-from freefall.redact import error_text
-from freefall.server.session import failure_message
-from freefall.types import Frame
+from nimbus.brain import RunResult
+from nimbus.config import Config
+from nimbus.providers import get_provider
+from nimbus.providers.base import Message, ProviderError
+from nimbus.redact import error_text
+from nimbus.server.session import failure_message
+from nimbus.types import Frame
 
 import test_brain
 
