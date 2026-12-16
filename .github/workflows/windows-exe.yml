@@ -9,7 +9,7 @@ on:
         default: "v0.2.0-windows"
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   RUST_TOOLCHAIN: "1.98.1"
@@ -21,6 +21,8 @@ jobs:
     name: build-windows-exe
     runs-on: windows-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
