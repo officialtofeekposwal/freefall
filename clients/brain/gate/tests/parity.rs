@@ -21,9 +21,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use fancy_regex::Regex;
-use freefall_gate::pattern::{Flags, translate};
-use freefall_gate::pyclass;
-use freefall_gate::{Command, Platform, Rules, deny_text, normalize_for_deny, windows_deny_text};
+use nimbus_gate::pattern::{Flags, translate};
+use nimbus_gate::pyclass;
+use nimbus_gate::{Command, Platform, Rules, deny_text, normalize_for_deny, windows_deny_text};
 use serde_json::{Value, json};
 
 /// `tests/pending_rust.json`: rule cases (by input) and texts where Python
