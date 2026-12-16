@@ -1,0 +1,8 @@
+{
+  "about": "Models that passed the Nimbus benchmark (item 395). nimbus models marks them 'tested with Nimbus'. Add an id only after it passes the benchmark.",
+  "updated": "2026-12-15",
+  "models": {
+    "openrouter": [],
+    "vercel": []
+  }
+}

@@ -9,7 +9,7 @@ on:
         default: "v0.2.0-windows"
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   RUST_TOOLCHAIN: "1.98.1"
@@ -21,6 +21,8 @@ jobs:
     name: build-windows-exe
     runs-on: windows-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -31,14 +33,14 @@ jobs:
         run: |
           rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --no-self-update
 
-      - name: Build freefall-windows.exe
+      - name: Build nimbus-windows.exe
         shell: pwsh
         run: |
-          rustup run $env:RUST_TOOLCHAIN cargo build --locked --release --manifest-path clients/Cargo.toml -p freefall-windows
+          rustup run $env:RUST_TOOLCHAIN cargo build --locked --release --manifest-path clients/Cargo.toml -p nimbus-windows
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force -Path out | Out-Null
-          Copy-Item "$env:CARGO_TARGET_DIR\release\freefall-windows.exe" "out\freefall-windows-x86_64.exe"
-          Get-FileHash "out\freefall-windows-x86_64.exe" -Algorithm SHA256 | Format-List
+          Copy-Item "$env:CARGO_TARGET_DIR\release\nimbus-windows.exe" "out\nimbus-windows-x86_64.exe"
+          Get-FileHash "out\nimbus-windows-x86_64.exe" -Algorithm SHA256 | Format-List
 
       - name: Upload to GitHub Release
         shell: pwsh
@@ -48,10 +50,10 @@ jobs:
         run: |
           $exists = gh release view "$env:TAG" 2>$null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload "$env:TAG" "out\freefall-windows-x86_64.exe" --clobber
+            gh release upload "$env:TAG" "out\nimbus-windows-x86_64.exe" --clobber
           } else {
-            gh release create "$env:TAG" "out\freefall-windows-x86_64.exe" `
+            gh release create "$env:TAG" "out\nimbus-windows-x86_64.exe" `
               --target "${{ github.ref_name }}" `
-              --title "Freefall $env:TAG (Windows)" `
-              --notes "Automated Windows x86_64 client build (`freefall-windows-x86_64.exe`) from branch `${{ github.ref_name }}`."
+              --title "Nimbus $env:TAG (Windows)" `
+              --notes "Automated Windows x86_64 client build (`nimbus-windows-x86_64.exe`) from branch `${{ github.ref_name }}`."
           }

@@ -1,0 +1,43 @@
+/* Generated from brand/tokens.json - do not edit manually. */
+:root {
+  --color-ink: #0E1330;
+  --color-ultramarine: #3A3DF5;
+  --color-sky: #E8EEFF;
+  --color-paper: #FFFFFF;
+  --color-flare: #FFB400;
+  --color-slate: #5A6286;
+  --color-success: #12A150;
+  --color-warning: #C77700;
+  --color-error: #D6334A;
+  --color-info: #3A3DF5;
+
+  --color-bg: #FFFFFF;
+  --color-surface: #E8EEFF;
+  --color-text: #0E1330;
+  --color-primary: #3A3DF5;
+  --color-accent: #FFB400;
+  --color-muted: #5A6286;
+
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-easing: cubic-bezier(.2,.8,.2,1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0A0D24;
+    --color-surface: #151A3D;
+    --color-text: #E8EEFF;
+    --color-primary: #7A7DFF;
+    --color-muted: #A3AAD0;
+  }
+}

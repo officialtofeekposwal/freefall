@@ -5,13 +5,13 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 
-from freefall.bench_live import Bench
-from freefall.config import Config
+from nimbus.bench_live import Bench
+from nimbus.config import Config
 
 
 @pytest.fixture
 def bench(tmp_path):
-    bench = Bench(Config(), freefall=tmp_path / "client", fixture=tmp_path, out_dir=tmp_path)
+    bench = Bench(Config(), nimbus=tmp_path / "client", fixture=tmp_path, out_dir=tmp_path)
     bench.hub = Mock(sessions=set())
     return bench
 

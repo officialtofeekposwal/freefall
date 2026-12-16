@@ -6,9 +6,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall import audio, cli
-from freefall.config import Config
-from freefall.decide import Answer
+from nimbus import audio, cli
+from nimbus.config import Config
+from nimbus.decide import Answer
 
 SPEECH = "private speech"
 

@@ -1,0 +1,24 @@
+# Normalize line endings across Windows, macOS, and Linux.
+* text=auto eol=lf
+
+# Keep Windows scripts with CRLF for cmd.exe and older PowerShell hosts.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Keep shell scripts strictly LF.
+*.sh text eol=lf
+
+# Binary assets.
+*.gif binary
+*.icns binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.mp3 binary
+*.ogg binary
+*.pdf binary
+*.png binary
+*.wav binary
+*.webp binary
+*.woff2 binary

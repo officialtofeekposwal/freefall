@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbus brand kit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--ink:#0E1330;--ultra:#3A3DF5;--sky:#E8EEFF;--paper:#fff;--flare:#FFB400;--slate:#5A6286;--bg:#fff;--surf:#E8EEFF;--text:#0E1330;--pri:#3A3DF5;
+--d:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--b:'Instrument Sans','Segoe UI',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0A0D24;--surf:#151A3D;--text:#E8EEFF;--pri:#7A7DFF;--slate:#A3AAD0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--b)}
+main{max-width:920px;margin:0 auto;padding:48px 24px}
+h1,h2{font-family:var(--d);line-height:1.05;margin:0}
+h1{font-size:clamp(44px,9vw,88px);font-weight:800;letter-spacing:-.03em}
+h2{font-size:28px;font-weight:600;margin:64px 0 16px}
+p{max-width:62ch;margin:0 0 12px}
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero svg{width:96px;height:96px;flex:none}
+.tag{color:var(--slate);font-size:20px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sw{border-radius:12px;padding:56px 12px 12px;font-size:14px;border:1px solid rgba(128,128,160,.25)}
+.sw b{display:block;font-family:var(--d)}
+.card{background:var(--surf);border-radius:20px;padding:24px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.logos{display:flex;gap:12px;flex-wrap:wrap}.logos .card{display:flex;align-items:center;gap:12px;font:800 32px var(--d)}
+.logos svg{width:48px;height:48px}
+.ok{border-left:4px solid #12A150}.no{border-left:4px solid #D6334A}
+code,pre{font:13px ui-monospace,Consolas,monospace}pre{background:var(--surf);padding:16px;border-radius:12px;overflow-x:auto}
+button{font:600 16px var(--b);background:var(--pri);color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--flare);outline-offset:2px}
+</style></head><body><main>
+<div class="hero">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#3A3DF5"/><g stroke="#fff" stroke-linecap="round" stroke-width="3"><path d="M32 9v16" opacity=".9"/><path d="M22 15v9" opacity=".55"/><path d="M42 15v9" opacity=".55"/></g><circle cx="32" cy="42" r="10" fill="#FFB400"/></svg>
+<div><h1>Nimbus</h1><div class="tag">Fall fast. Land soft.</div></div></div>
+<p style="margin-top:24px">Brand kit for the rebuilt project. “Nimbus” is a placeholder name: change it once in <code>tokens.json</code> and search/replace across the repo.</p>
+
+<h2>Logo</h2>
+<p>The mark is a falling amber sphere with three trails. Trails stay white, the sphere stays amber, the tile stays ultramarine. Use the mark alone for app icons and favicons, and mark plus wordmark everywhere else.</p>
+<div class="logos">
+<div class="card" style="background:#fff;color:#0E1330"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#3A3DF5"/><g stroke="#fff" stroke-linecap="round" stroke-width="3"><path d="M32 9v16"/><path d="M22 15v9" opacity=".55"/><path d="M42 15v9" opacity=".55"/></g><circle cx="32" cy="42" r="10" fill="#FFB400"/></svg>Nimbus</div>
+<div class="card" style="background:#0A0D24;color:#E8EEFF"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#7A7DFF"/><g stroke="#0A0D24" stroke-linecap="round" stroke-width="3"><path d="M32 9v16"/><path d="M22 15v9" opacity=".55"/><path d="M42 15v9" opacity=".55"/></g><circle cx="32" cy="42" r="10" fill="#FFB400"/></svg>Nimbus</div>
+</div>
+<p style="margin-top:12px">Clear space equals the sphere’s diameter on every side. Minimum size is 16px for the mark and 80px wide for the lockup. Don’t recolor the sphere, stretch the tile, or add shadows or outlines.</p>
+
+<h2>Color</h2>
+<div class="grid">
+<div class="sw" style="background:#0E1330;color:#fff"><b>Ink</b>#0E1330</div>
+<div class="sw" style="background:#3A3DF5;color:#fff"><b>Ultramarine</b>#3A3DF5</div>
+<div class="sw" style="background:#FFB400;color:#0E1330"><b>Flare</b>#FFB400</div>
+<div class="sw" style="background:#E8EEFF;color:#0E1330"><b>Sky</b>#E8EEFF</div>
+<div class="sw" style="background:#5A6286;color:#fff"><b>Slate</b>#5A6286</div>
+<div class="sw" style="background:#fff;color:#0E1330"><b>Paper</b>#FFFFFF</div>
+</div>
+<p style="margin-top:12px">Ultramarine is the one loud color: buttons, links, active states. Flare appears once per screen at most, for the single thing that needs attention. Semantic colors: success #12A150, warning #C77700, error #D6334A. Ink on Paper, White on Ultramarine and Ink on Flare all pass WCAG AA. Dark mode uses #0A0D24 background, #151A3D surfaces and #7A7DFF as primary.</p>
+
+<h2>Type</h2>
+<div class="two">
+<div class="card"><div style="font:800 44px/1 var(--d)">Bricolage Grotesque</div><p style="margin-top:12px">Headings and the wordmark, weights 600 and 800, tight tracking (-0.03em).</p></div>
+<div class="card"><div style="font:600 32px/1.1 var(--b)">Instrument Sans</div><p style="margin-top:12px">Body and UI, weights 400 and 600, 1.6 line height, lines under 70 characters.</p></div>
+</div>
+<p style="margin-top:12px">Scale: 12, 14, 16, 20, 28, 40, 64 px. Sentence case everywhere. Both fonts are open license (SIL OFL), with Segoe UI as the Windows fallback.</p>
+
+<h2>Components</h2>
+<div class="card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<button>Save changes</button><span style="color:var(--slate)">Radius 12px for cards, pill for buttons, focus ring in Flare.</span></div>
+
+<h2>Voice</h2>
+<p>Quick, plain and a little dry. We say what happened and what to do next. No exclamation marks, no apologies, no jokes in errors.</p>
+<div class="two">
+<div class="card ok"><b>Do</b><p>“Couldn’t save. You’re offline. Reconnect and try again.”</p><p>“Nothing here yet. Add your first item.”</p></div>
+<div class="card no"><b>Don’t</b><p>“Oops! Something went wrong :(”</p><p>“Welcome to the amazing world of Nimbus!”</p></div>
+</div>
+
+<h2>For developers</h2>
+<p>Single source of truth is <code>tokens.json</code>. Generate CSS variables or the theme object from it and never hard-code hex values in components.</p>
+<pre>:root{ --color-ink:#0E1330; --color-primary:#3A3DF5; --color-accent:#FFB400;
+  --color-bg:#FFFFFF; --color-surface:#E8EEFF; --radius-md:12px; }</pre>
+</main></body></html>

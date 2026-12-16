@@ -1,7 +1,7 @@
 //! The gate's rule layer: hard deny and always-confirm rules (`rule_check`)
 //! and which commands get a risk check (`needs_risk_check`). Port of
 //! `SafetyGate.rule_check`, `needs_risk_check` and the key-combination
-//! tables in `freefall/safety/gate.py`, verdict for verdict and reason
+//! tables in `nimbus/safety/gate.py`, verdict for verdict and reason
 //! for reason (`tests/parity.rs`).
 //!
 //! Not here yet (later phases): the decider risk score, the name floor, the

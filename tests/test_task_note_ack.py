@@ -6,9 +6,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall.config import Config
-from freefall.server.session import Session
-from freefall.types import Frame
+from nimbus.config import Config
+from nimbus.server.session import Session
+from nimbus.types import Frame
 
 
 @asynccontextmanager
