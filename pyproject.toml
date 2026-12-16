@@ -3,13 +3,13 @@ requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "freefall"
+name = "nimbus"
 version = "0.2.0"
-description = "Open-source, model-agnostic voice-and-screen computer-use agent for macOS, with an experimental Windows CLI"
+description = "Talk, it clicks. A voice and screen agent that works with any model."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
-authors = [{ name = "Freefall contributors" }]
+authors = [{ name = "officialtofeekposwal" }]
 classifiers = [
   "Operating System :: MacOS :: MacOS X",
   "Operating System :: Microsoft :: Windows",
@@ -97,15 +97,16 @@ dev = ["pytest==9.2.0", "iniconfig==2.3.1", "packaging==26.4", "pluggy==1.7.0", 
        "coverage==7.18.0"]
 
 [project.scripts]
-freefall = "freefall.cli:main"
+nimbus = "nimbus.cli:main"
+freefall = "nimbus.cli:legacy_main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 # tested_models.json: the providers catalog. update_keys.json: public keys that
-# sign the update manifest (design: src/freefall/update.py).
-freefall = ["tested_models.json", "update_keys.json"]
+# sign the update manifest (design: src/nimbus/update.py).
+nimbus = ["tested_models.json", "update_keys.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -132,12 +133,12 @@ line-ending = "lf"
 # until the count reaches zero; then make ci-lint runs it as a gate.
 [tool.mypy]
 python_version = "3.11"
-files = ["src/freefall"]
+files = ["src/nimbus"]
 ignore_missing_imports = true
 warn_unused_configs = true
 
 [tool.coverage.run]
-source = ["freefall"]
+source = ["nimbus"]
 branch = false
 data_file = ".scratch/coverage/.coverage"
 
