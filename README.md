@@ -62,6 +62,25 @@ make demo                     # scripted dry run, no key needed
 make doctor                   # what is missing, and how to fix it, in plain words
 ```
 
+### Windows (preview)
+
+Prerequisites: Windows 10/11 and Python 3.11+ or [uv](https://docs.astral.sh/uv/) (plus [Rust](https://rustup.rs/) if building the native `freefall-windows` client).
+
+```powershell
+git clone https://github.com/walidboulanouar/freefall && cd freefall
+.\scripts\install.ps1          # Python brain in .venv (add -Dev for tests, -Client to build freefall-windows.exe)
+.\.venv\Scripts\freefall.exe doctor
+.\.venv\Scripts\freefall.exe run --provider fake:demo --decider local --text "show me a dry run"
+```
+
+To run the brain server (`ws://127.0.0.1:8765/v1/session`), use `.\.venv\Scripts\freefall.exe serve`. See [clients/windows/README.md](clients/windows/README.md) for the Rust Windows client (`freefall-windows`) and MSI packaging (`clients/windows/packaging/build-msi.ps1`).
+
+**Known Windows limitations:**
+- The Windows MSI on the releases page is not code-signed yet.
+- Input injection and the Esc-twice hook cannot target elevated (Administrator) windows unless Freefall is also run as Administrator.
+- Screen capture (`BitBlt` / `Windows.Graphics.Capture`) and cursor queries (`GetCursorPos`) require an active interactive desktop session (not a locked or headless session).
+- `chatgpt:` (Codex CLI) is not available on Windows yet due to POSIX file-ownership checks, and `freefall-windows` does not yet support `--mode drive`.
+
 To test provider access, run `freefall doctor --ping`. This sends a short text request to each
 supported provider with a key and may incur charges. It uses your configured model for a matching
 text provider and defaults for the others. To test just one model, use
