@@ -315,6 +315,8 @@ def app_selection(run=_run_quiet) -> tuple[str | None, bool | None]:
     Reads the app's settings and asks the Keychain whether an item exists
     (`security find-generic-password` without -g/-w: attributes only, the key
     is never read or printed, and there is no prompt)."""
+    if sys.platform != "darwin" and run is _run_quiet:
+        return None, None
     r = run(["/usr/bin/defaults", "read", APP_ID, "provider"])
     if r is None or r.returncode != 0 or not r.stdout.strip():
         return None, None
