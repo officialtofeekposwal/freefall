@@ -28,6 +28,15 @@ def test_windows_displays_and_cursor_are_physical_pixels():
     assert picked in displays
 
 
+def test_windows_pick_display_falls_back_when_cursor_pos_denied(monkeypatch):
+    from freefall.capture import displays as displays_mod
+
+    displays = displays_mod.list_displays()
+    assert displays
+    monkeypatch.setattr(displays_mod, "cursor_position", lambda: (_ for _ in ()).throw(OSError(5, "Access denied")))
+    assert displays_mod.pick_display(0) == displays[0]
+
+
 def test_windows_capture_backend_selection():
     from freefall.capture import backends
 
