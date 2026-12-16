@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-From a fresh clone to a working Freefall Python brain (and optional Windows client) in one command.
+From a fresh clone to a working Nimbus Python brain (and optional Windows client) in one command.
 
 .DESCRIPTION
   scripts/install.ps1            Python brain in .venv (with local-stt on Python 3.12/3.13)
@@ -93,9 +93,9 @@ if ($Uv) {
 } else {
     & $VenvPython -m pip install --quiet --disable-pip-version-check -e $Target
 }
-if ($LASTEXITCODE -ne 0) { throw "Failed to install Freefall brain dependencies" }
+if ($LASTEXITCODE -ne 0) { throw "Failed to install Nimbus brain dependencies" }
 
-& $VenvPython -m freefall.cli --version | Out-Null
+& $VenvPython -m nimbus.cli --version | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "The brain did not import; see the pip output above" }
 Write-Host "    brain installed (pinned dependencies)"
 
@@ -103,13 +103,13 @@ if ($Client) {
     Write-Step "Windows client (clients/windows)"
     $Cargo = Get-Command cargo -ErrorAction SilentlyContinue
     if (-not $Cargo) {
-        throw "cargo is not on PATH. Install Rust (https://rustup.rs/) to build freefall-windows."
+        throw "cargo is not on PATH. Install Rust (https://rustup.rs/) to build nimbus-windows."
     }
-    & $Cargo.Source build --locked --release --manifest-path (Join-Path $Root "clients\Cargo.toml") -p freefall-windows
+    & $Cargo.Source build --locked --release --manifest-path (Join-Path $Root "clients\Cargo.toml") -p nimbus-windows
     if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
-    Write-Host "    client built at clients\target\release\freefall-windows.exe"
+    Write-Host "    client built at clients\target\release\nimbus-windows.exe"
 }
 
 Write-Step "Next steps"
-Write-Host "    .venv\Scripts\freefall.exe doctor"
-Write-Host "    .venv\Scripts\freefall.exe run --provider fake:demo --decider local --text `"show me a dry run`""
+Write-Host "    .venv\Scripts\nimbus.exe doctor"
+Write-Host "    .venv\Scripts\nimbus.exe run --provider fake:demo --decider local --text `"show me a dry run`""

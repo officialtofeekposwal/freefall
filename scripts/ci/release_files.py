@@ -14,8 +14,8 @@ import hashlib
 import sys
 from pathlib import Path
 
-INSTALLERS = ("Freefall-macOS.dmg", "Freefall-linux-x86_64.AppImage", "Freefall-windows-x64.msi")
-ALLOWED = frozenset(INSTALLERS + ("freefall.rb", "freefall-sbom.spdx.json", "SHA256SUMS"))
+INSTALLERS = ("Nimbus-macOS.dmg", "Nimbus-linux-x86_64.AppImage", "Nimbus-windows-x64.msi")
+ALLOWED = frozenset(INSTALLERS + ("nimbus.rb", "nimbus-sbom.spdx.json", "SHA256SUMS"))
 
 
 def sha256(path: Path) -> str:
